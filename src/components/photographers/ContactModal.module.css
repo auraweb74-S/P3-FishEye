@@ -1,0 +1,59 @@
+.dialog {
+  width: min(90vw, 600px);
+  max-height: 90vh;
+  margin: auto;
+  padding: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #db8876;
+  color: #111;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.photographerName {
+  display: block;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #666;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.actions button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.actions button[type="submit"] {
+  background: #911c1c;
+  color: white;
+}
+
+.actions button:focus-visible,
+.form input:focus-visible,
+.form textarea:focus-visible {
+  outline: 3px solid #911c1c;
+  outline-offset: 3px;
+}

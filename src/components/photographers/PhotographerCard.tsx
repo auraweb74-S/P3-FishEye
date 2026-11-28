@@ -13,6 +13,7 @@ type PhotographerCardProps = {
     city: string;
     country: string;
     tagline: string;
+    price: number;
   };
 };
 
@@ -46,6 +47,8 @@ export default function PhotographerCard({
         </p>
 
         <p className={styles.tagline}>{photographer.tagline}</p>
+
+        <p>{photographer.price} € / heure</p>
       </Link>
     </article>
   );

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import type {
@@ -15,6 +14,8 @@ import Grid from "@/components/ui/Grid";
 import MediaCard from "@/components/media/MediaCard";
 import MediaSort from "@/components/media/MediaSort";
 import MediaLightbox from "@/components/media/MediaLightbox";
+import PhotographerHeader from "@/components/photographers/PhotographerHeader";
+import ContactModal from "@/components/photographers/ContactModal";
 
 import type { SortCriteria } from "@/components/media/MediaSort";
 
@@ -101,6 +102,9 @@ export default function PhotographerPage({
     const [openedMediaId, setOpenedMediaId] =
         useState<number | null>(null);
 
+    // Indique si le formulaire de contact est affiché.
+    const [isContactOpen, setIsContactOpen] = useState(false);
+
     // Calcule le total des likes.
     const totalLikes = currentMedias.reduce(
         (total, media) => total + media.likes,
@@ -183,15 +187,11 @@ export default function PhotographerPage({
 
     return (
         <main>
-            <h1>{photographer.name}</h1>
-
-            <p>
-                {photographer.city}, {photographer.country}
-            </p>
-
-            <p>{photographer.tagline}</p>
-
-            <p>Total des likes : {totalLikes}</p>
+            <PhotographerHeader
+                photographer={photographer}
+                totalLikes={totalLikes}
+                onContact={() => setIsContactOpen(true)}
+            />
 
             <MediaSort
                 sortBy={sortBy}
@@ -215,6 +215,13 @@ export default function PhotographerPage({
                     onClose={() => setOpenedMediaId(null)}
                     onNext={handleNextMedia}
                     onPrevious={handlePreviousMedia}
+                />
+            )}
+
+            {isContactOpen && (
+                <ContactModal
+                    photographerName={photographer.name}
+                    onClose={() => setIsContactOpen(false)}
                 />
             )}
 
