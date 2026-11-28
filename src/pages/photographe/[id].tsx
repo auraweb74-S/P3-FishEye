@@ -1,8 +1,4 @@
-import MediaSort from "@/components/media/MediaSort";
-import Grid from "@/components/ui/Grid";
-import MediaCard from "@/components/media/MediaCard";
 
-import type { SortCriteria } from "@/components/media/MediaSort";
 import { useState } from "react";
 
 import type {
@@ -14,6 +10,13 @@ import {
     getPhotographerById,
     getMediasByPhotographerId,
 } from "../../lib/prisma-db";
+
+import Grid from "@/components/ui/Grid";
+import MediaCard from "@/components/media/MediaCard";
+import MediaSort from "@/components/media/MediaSort";
+import MediaLightbox from "@/components/media/MediaLightbox";
+
+import type { SortCriteria } from "@/components/media/MediaSort";
 
 /**
  * Représente un photographe existant.
@@ -87,19 +90,24 @@ export default function PhotographerPage({
     photographer,
     medias,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
-    // Médias conservés dans le state pour actualiser les likes.
+    // Données utilisées pour les compteurs et leur total.
     const [currentMedias, setCurrentMedias] = useState(medias);
 
-    // Critère de tri sélectionné par l'utilisateur.
-    const [sortBy, setSortBy] = useState<SortCriteria>("popularite");
+    // Critère de tri sélectionné.
+    const [sortBy, setSortBy] =
+        useState<SortCriteria>("popularite");
 
-    // Calcule le total à partir des médias actuels.
+    // Identifiant du média ouvert dans la lightbox.
+    const [openedMediaId, setOpenedMediaId] =
+        useState<number | null>(null);
+
+    // Calcule le total des likes.
     const totalLikes = currentMedias.reduce(
         (total, media) => total + media.likes,
         0
     );
 
-    // Crée un nouveau tableau trié sans modifier currentMedias.
+    // Trie une copie du tableau sans modifier l'état React.
     const sortedMedias = currentMedias.toSorted((a, b) => {
         if (sortBy === "popularite") {
             return b.likes - a.likes;
@@ -111,6 +119,17 @@ export default function PhotographerPage({
 
         return a.title.localeCompare(b.title, "fr");
     });
+
+    // Retrouve l'objet correspondant au média sélectionné.
+    const openedMedia =
+        sortedMedias.find(
+            (media) => media.id === openedMediaId
+        ) ?? null;
+
+    // Recherche la position du média ouvert dans le tableau trié.
+    const openedMediaIndex = sortedMedias.findIndex(
+        (media) => media.id === openedMediaId
+    );
 
     /**
      * Actualise les likes d'un média après confirmation de l'API.
@@ -126,6 +145,40 @@ export default function PhotographerPage({
                     : media
             )
         );
+    }
+
+    /**
+     * Sélectionne le média suivant selon l'ordre du tri.
+     * Revient au premier média après le dernier.
+     */
+    function handleNextMedia() {
+        // Aucun média sélectionné : on arrête la fonction.
+        if (openedMediaIndex === -1) {
+            return;
+        }
+
+        // Calcule l'indice suivant avec retour au début.
+        const nextIndex =
+            (openedMediaIndex + 1) % sortedMedias.length;
+
+        // Met à jour l'identifiant du média ouvert.
+        setOpenedMediaId(sortedMedias[nextIndex].id);
+    }
+
+    /**
+ * Sélectionne le média précédent selon l'ordre du tri.
+ * Revient au dernier média lorsqu'on se trouve au premier.
+ */
+    function handlePreviousMedia() {
+        if (openedMediaIndex === -1) {
+            return;
+        }
+
+        const previousIndex =
+            (openedMediaIndex - 1 + sortedMedias.length) %
+            sortedMedias.length;
+
+        setOpenedMediaId(sortedMedias[previousIndex].id);
     }
 
     return (
@@ -151,9 +204,20 @@ export default function PhotographerPage({
                         key={media.id}
                         media={media}
                         onLikeUpdated={handleLikeUpdated}
+                        onOpen={setOpenedMediaId}
                     />
                 ))}
             </Grid>
+
+            {openedMedia && (
+                <MediaLightbox
+                    media={openedMedia}
+                    onClose={() => setOpenedMediaId(null)}
+                    onNext={handleNextMedia}
+                    onPrevious={handlePreviousMedia}
+                />
+            )}
+
         </main>
     );
 }

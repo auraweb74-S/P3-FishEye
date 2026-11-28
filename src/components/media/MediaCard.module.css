@@ -15,3 +15,17 @@
   font-size: 1rem;
   font-weight: 600;
 }
+
+.openButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.openButton:focus-visible {
+  outline: 2px solid #911c1c;
+  outline-offset: 3px;
+}

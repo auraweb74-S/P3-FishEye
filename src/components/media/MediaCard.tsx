@@ -14,6 +14,7 @@ type MediaCardProps = {
         likes: number;
     };
     onLikeUpdated: (mediaId: number, newLikes: number) => void;
+    onOpen: (mediaId: number) => void;
 };
 
 /**
@@ -26,6 +27,7 @@ type MediaCardProps = {
 export default function MediaCard({
     media,
     onLikeUpdated,
+    onOpen
 }: MediaCardProps) {
     // N'affiche rien si le média ne possède ni image ni vidéo.
     if (!media.image && !media.video) {
@@ -34,33 +36,38 @@ export default function MediaCard({
 
     return (
         <article className={styles.card}>
-            {media.video ? (
-                // Cas vidéo : afficher une vidéo.
-                <video
-                    className={styles.visual}
-                    controls
-                    preload="metadata"
-                    poster={
-                        media.image ? `/assets/${media.image}` : undefined
-                    }
-                    aria-label={`Vidéo : ${media.title}`}
-                >
-                    <source
-                        src={`/assets/${media.video}`}
-                        type="video/mp4"
+
+            <button
+                type="button"
+                className={styles.openButton}
+                onClick={() => onOpen(media.id)}
+                aria-label={`Ouvrir le média : ${media.title}`}
+            >
+                {media.video ? (
+                    <video
+                        className={styles.visual}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        poster={media.image ? `/assets/${media.image}` : undefined}
+                        aria-hidden="true"
+                        tabIndex={-1}
+                    >
+                        <source
+                            src={`/assets/${media.video}`}
+                            type="video/mp4"
+                        />
+                    </video>
+                ) : media.image ? (
+                    <Image
+                        className={styles.visual}
+                        src={`/assets/${media.image}`}
+                        alt={media.title}
+                        width={400}
+                        height={300}
                     />
-                    Votre navigateur ne prend pas en charge la vidéo.
-                </video>
-            ) : media.image ? (
-                // Cas image : afficher une photographie.
-                <Image
-                    className={styles.visual}
-                    src={`/assets/${media.image}`}
-                    alt={media.title}
-                    width={200}
-                    height={200}
-                />
-            ) : null}
+                ) : null}
+            </button>
 
             <h2 className={styles.title}>{media.title}</h2>
 
