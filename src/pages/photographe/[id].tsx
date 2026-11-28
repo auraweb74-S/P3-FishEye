@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import Head from "next/head";
 import type {
     GetServerSideProps,
     InferGetServerSidePropsType,
@@ -187,49 +188,55 @@ export default function PhotographerPage({
     }
 
     return (
-        <main>
-            <PhotographerHeader
-                photographer={photographer}
-                onContact={() => setIsContactOpen(true)}
-            />
 
-            <MediaSort
-                sortBy={sortBy}
-                onSortChange={setSortBy}
-            />
+        <>
+            <Head>
+                <title>{`${photographer.name} | FishEye`}</title>
+            </Head>
+            <main>
+                <PhotographerHeader
+                    photographer={photographer}
+                    onContact={() => setIsContactOpen(true)}
+                />
 
-            <Grid>
-                {sortedMedias.map((media) => (
-                    <MediaCard
-                        key={media.id}
-                        media={media}
-                        onLikeUpdated={handleLikeUpdated}
-                        onOpen={setOpenedMediaId}
+                <MediaSort
+                    sortBy={sortBy}
+                    onSortChange={setSortBy}
+                />
+
+                <Grid>
+                    {sortedMedias.map((media) => (
+                        <MediaCard
+                            key={media.id}
+                            media={media}
+                            onLikeUpdated={handleLikeUpdated}
+                            onOpen={setOpenedMediaId}
+                        />
+                    ))}
+                </Grid>
+
+                {openedMedia && (
+                    <MediaLightbox
+                        media={openedMedia}
+                        onClose={() => setOpenedMediaId(null)}
+                        onNext={handleNextMedia}
+                        onPrevious={handlePreviousMedia}
                     />
-                ))}
-            </Grid>
+                )}
 
-            {openedMedia && (
-                <MediaLightbox
-                    media={openedMedia}
-                    onClose={() => setOpenedMediaId(null)}
-                    onNext={handleNextMedia}
-                    onPrevious={handlePreviousMedia}
+                {isContactOpen && (
+                    <ContactModal
+                        photographerName={photographer.name}
+                        onClose={() => setIsContactOpen(false)}
+                    />
+                )}
+
+                <PhotographerStats
+                    totalLikes={totalLikes}
+                    price={photographer.price}
                 />
-            )}
 
-            {isContactOpen && (
-                <ContactModal
-                    photographerName={photographer.name}
-                    onClose={() => setIsContactOpen(false)}
-                />
-            )}
-
-            <PhotographerStats
-                totalLikes={totalLikes}
-                price={photographer.price}
-            />
-
-        </main>
+            </main>
+        </>
     );
 }

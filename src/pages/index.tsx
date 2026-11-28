@@ -1,8 +1,9 @@
-
 import type {
   GetServerSideProps,
   InferGetServerSidePropsType,
 } from "next";
+
+import Head from "next/head";
 
 import { getPhotographers } from "../lib/prisma-db";
 import PhotographerCard from "../components/photographers/PhotographerCard";
@@ -56,17 +57,23 @@ export default function HomePage({
   photographers,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
-    <main>
-      <section aria-label="Liste des photographes">
-        <Grid>
-          {photographers.map((photographer) => (
-            <PhotographerCard
-              key={photographer.id}
-              photographer={photographer}
-            />
-          ))}
-        </Grid>
-      </section>
-    </main>
+    <>
+      <Head>
+        <title>Nos photographes | FishEye</title>
+      </Head>
+
+      <main>
+        <section aria-label="Liste des photographes">
+          <Grid>
+            {photographers.map((photographer) => (
+              <PhotographerCard
+                key={photographer.id}
+                photographer={photographer}
+              />
+            ))}
+          </Grid>
+        </section>
+      </main>
+    </>
   );
 }
