@@ -1,0 +1,48 @@
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.select {
+  min-width: 150px;
+  padding: 12px 14px;
+
+  border: none;
+  border-radius: 5px;
+
+  background-color: #901c1c;
+  color: #fff;
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.select:hover {
+  background-color: #d3573c;
+  color: #111;
+}
+
+.select:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+.select option {
+  background-color: #901c1c;
+  color: #fff;
+}

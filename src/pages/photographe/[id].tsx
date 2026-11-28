@@ -16,6 +16,7 @@ import MediaSort from "@/components/media/MediaSort";
 import MediaLightbox from "@/components/media/MediaLightbox";
 import PhotographerHeader from "@/components/photographers/PhotographerHeader";
 import ContactModal from "@/components/photographers/ContactModal";
+import PhotographerStats from "@/components/photographers/PhotographerStats";
 
 import type { SortCriteria } from "@/components/media/MediaSort";
 
@@ -189,7 +190,6 @@ export default function PhotographerPage({
         <main>
             <PhotographerHeader
                 photographer={photographer}
-                totalLikes={totalLikes}
                 onContact={() => setIsContactOpen(true)}
             />
 
@@ -224,6 +224,11 @@ export default function PhotographerPage({
                     onClose={() => setIsContactOpen(false)}
                 />
             )}
+
+            <PhotographerStats
+                totalLikes={totalLikes}
+                price={photographer.price}
+            />
 
         </main>
     );

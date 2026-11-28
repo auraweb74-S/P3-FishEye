@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import styles from "./PhotographerHeader.module.css";
 
@@ -14,7 +13,6 @@ type PhotographerHeaderProps = {
     portrait: string;
     price: number;
   };
-  totalLikes: number;
   onContact: () => void;
 };
 
@@ -28,7 +26,6 @@ type PhotographerHeaderProps = {
  */
 export default function PhotographerHeader({
   photographer,
-  totalLikes,
   onContact,
 }: PhotographerHeaderProps) {
   return (
@@ -45,8 +42,6 @@ export default function PhotographerHeader({
 
         <p>{photographer.tagline}</p>
 
-        <p>{photographer.price} € / heure</p>
-        <p>Total des likes : {totalLikes}</p>
       </div>
 
       <button

@@ -48,7 +48,9 @@ export default function PhotographerCard({
 
         <p className={styles.tagline}>{photographer.tagline}</p>
 
-        <p>{photographer.price} € / heure</p>
+        <p className={styles.price}>
+          {photographer.price} € / heure
+        </p>
       </Link>
     </article>
   );

@@ -69,14 +69,16 @@ export default function MediaCard({
                 ) : null}
             </button>
 
-            <h2 className={styles.title}>{media.title}</h2>
+            <div className={styles.details}>
+                <h2 className={styles.title}>{media.title}</h2>
 
-            <MediaLike
-                mediaId={media.id}
-                title={media.title}
-                likes={media.likes}
-                onLikeUpdated={onLikeUpdated}
-            />
+                <MediaLike
+                    mediaId={media.id}
+                    title={media.title}
+                    likes={media.likes}
+                    onLikeUpdated={onLikeUpdated}
+                />
+            </div>
         </article>
     );
 }

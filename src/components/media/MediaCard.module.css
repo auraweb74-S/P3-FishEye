@@ -5,15 +5,29 @@
 .visual {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 5px;
 }
 
-.title {
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   margin-top: 8px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #901c1c;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
+  overflow-wrap: anywhere;
 }
 
 .openButton {

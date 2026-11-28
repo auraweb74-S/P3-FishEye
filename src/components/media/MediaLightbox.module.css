@@ -1,32 +1,103 @@
+
 .dialog {
-  width: min(90vw, 900px);
+  position: relative;
+  width: min(92vw, 900px);
   max-height: 90vh;
   margin: auto;
-  padding: 24px;
+  padding: 48px 24px 24px;
+
   border: none;
-  border-radius: 8px;
+  border-radius: 5px;
+  background: white;
+  color: #901c1c;
   overflow: auto;
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 70%);
+  background: rgb(0 0 0 / 65%);
+}
+
+.closeButton {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+
+  border: none;
+  background: transparent;
+  color: #901c1c;
+
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewer {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 12px;
+}
+
+.mediaFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
 .media {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 70vh;
+  height: min(65vh, 650px);
   object-fit: contain;
 }
 
-.closeButton {
-  margin-top: 20px;
-  padding: 8px 16px;
+.navigationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 48px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: #901c1c;
+
+  font-size: 3rem;
   cursor: pointer;
 }
 
-.closeButton:focus-visible {
-  outline: 2px solid #911c1c;
+.title {
+  margin: 12px 52px 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.closeButton:focus-visible,
+.navigationButton:focus-visible {
+  outline: 3px solid #901c1c;
   outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .dialog {
+    width: 96vw;
+    padding: 42px 8px 16px;
+  }
+
+  .viewer {
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    gap: 4px;
+  }
+
+  .navigationButton {
+    width: 28px;
+    font-size: 2rem;
+  }
+
+  .title {
+    margin: 12px 32px 0;
+  }
 }

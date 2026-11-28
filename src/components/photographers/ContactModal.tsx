@@ -1,6 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 
 import styles from "./ContactModal.module.css";
 
@@ -25,6 +24,7 @@ export default function ContactModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   // États des trois champs du formulaire.
+  const [firstName, setFirstName] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -53,15 +53,16 @@ export default function ContactModal({
   }
 
   /**
-   * Récupère les données du formulaire.
+   * Récupère les données du formulaire lors de sa soumission.
    *
-   * @param event - Événement de soumission.
+   * @param event - Événement de soumission du formulaire HTML.
    */
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     console.log("Contact photographe :", {
       photographer: photographerName,
+      firstName,
       name,
       email,
       message,
@@ -80,14 +81,33 @@ export default function ContactModal({
         handleClose();
       }}
     >
-      <h2 id="contact-title">
-        Contactez-moi
-        <span className={styles.photographerName}>
-          {photographerName}
-        </span>
-      </h2>
+      <div className={styles.heading}>
+        <h2 id="contact-title">
+          Contactez-moi
+          <span className={styles.photographerName}>
+            {photographerName}
+          </span>
+        </h2>
 
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={handleClose}
+          aria-label="Fermer le formulaire de contact"
+        >
+          ×
+        </button>
+      </div>
       <form onSubmit={handleSubmit} className={styles.form}>
+        <label htmlFor="contact-first-name">Prénom</label>
+        <input
+          id="contact-first-name"
+          type="text"
+          autoComplete="given-name"
+          value={firstName}
+          onChange={(event) => setFirstName(event.target.value)}
+          required
+        />
         <label htmlFor="contact-name">Nom</label>
         <input
           id="contact-name"

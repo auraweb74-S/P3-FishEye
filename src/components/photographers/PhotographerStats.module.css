@@ -1,0 +1,43 @@
+
+.stats {
+  position: fixed;
+  right: 36px;
+  bottom: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+
+  padding: 18px 28px;
+  border-radius: 5px 5px 0 0;
+
+  background: #db8876;
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.stats p {
+  margin: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .stats {
+    right: 16px;
+    gap: 24px;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+}

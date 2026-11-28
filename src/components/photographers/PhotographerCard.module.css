@@ -1,5 +1,9 @@
 
 .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
   text-align: center;
 }
 
@@ -7,6 +11,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   color: inherit;
   text-decoration: none;
 }
@@ -16,27 +21,52 @@
   height: 200px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 15%);
 }
 
 .name {
-  margin-top: 1rem;
-  color: #901c1c;
-  font-size: 1.5rem;
+  margin: 16px 0 0;
+  color: #d3573c;
+  font-size: 2rem;
   font-weight: 400;
+  line-height: 1.2;
 }
 
 .location {
-  margin-top: 0.25rem;
-  font-size: 0.875rem;
+  margin: 4px 0 0;
+  color: #901c1c;
+  font-size: 0.9rem;
 }
 
 .tagline {
-  margin-top: 0.25rem;
-  font-size: 0.75rem;
+  margin: 4px 0 0;
+  color: #333;
+  font-size: 0.8rem;
+}
+
+.price {
+  margin: 4px 0 0;
+  color: #757575;
+  font-size: 0.8rem;
+}
+
+.link:hover .name {
+  text-decoration: underline;
 }
 
 .link:focus-visible {
   outline: 3px solid #901c1c;
   outline-offset: 6px;
   border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .portrait {
+    width: 160px;
+    height: 160px;
+  }
+
+  .name {
+    font-size: 1.65rem;
+  }
 }

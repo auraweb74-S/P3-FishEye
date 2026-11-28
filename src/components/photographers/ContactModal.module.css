@@ -57,3 +57,46 @@
   outline: 3px solid #911c1c;
   outline-offset: 3px;
 }
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: white;
+
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: #901c1c;
+}
+
+.closeButton:focus-visible {
+  outline: 3px solid #901c1c;
+  outline-offset: 3px;
+}

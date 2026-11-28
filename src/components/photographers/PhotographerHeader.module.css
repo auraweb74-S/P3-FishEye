@@ -1,15 +1,61 @@
+
 .header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 200px;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px;
+  gap: 48px;
+
+  max-width: 1240px;
+  margin: 32px auto;
+  padding: 40px 48px;
+
   background: #fafafa;
+  border-radius: 5px;
 }
 
-.information h1,
+.information {
+  min-width: 0;
+}
+
+.information h1 {
+  margin: 0 0 8px;
+  color: #d3573c;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.information p {
+  margin: 6px 0;
+}
+
 .location {
-  color: #911c1c;
+  color: #901c1c;
+  font-size: 1.25rem;
+}
+
+.contactButton {
+  align-self: center;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 5px;
+  background: #901c1c;
+  color: white;
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contactButton:hover {
+  background: #d3573c;
+  color: #111;
+}
+
+.contactButton:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 4px;
 }
 
 .portrait {
@@ -17,26 +63,35 @@
   height: 200px;
   border-radius: 50%;
   object-fit: cover;
-  flex-shrink: 0;
-}
-
-.contactButton {
-  padding: 12px 20px;
-  border: none;
-  border-radius: 5px;
-  background: #911c1c;
-  color: white;
-  font: inherit;
-  cursor: pointer;
-}
-
-.contactButton:focus-visible {
-  outline: 3px solid #222;
-  outline-offset: 3px;
 }
 
 @media (max-width: 900px) {
   .header {
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr) 140px;
+    grid-template-areas:
+      "info portrait"
+      "contact contact";
+    gap: 24px;
+    margin: 24px 16px;
+    padding: 24px;
+  }
+
+  .information {
+    grid-area: info;
+  }
+
+  .portrait {
+    grid-area: portrait;
+    width: 140px;
+    height: 140px;
+  }
+
+  .contactButton {
+    grid-area: contact;
+    justify-self: start;
+  }
+
+  .information h1 {
+    font-size: 2.25rem;
   }
 }
