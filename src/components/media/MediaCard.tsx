@@ -51,7 +51,6 @@ export default function MediaCard({
                         playsInline
                         poster={media.image ? `/assets/${media.image}` : undefined}
                         aria-hidden="true"
-                        tabIndex={-1}
                     >
                         <source
                             src={`/assets/${media.video}`}
